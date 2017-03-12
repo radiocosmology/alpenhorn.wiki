@@ -4,6 +4,9 @@ To make it standalone alpenhorn needs a few cleanups:
 - Add separate functionality for connecting to a database (use peewee db urls)
 - Move table definitions out of ch_util into alpenhorn
 - Add proper config file system. Needed so the user can specify database connections, logging, as well as extensions to use and how to configure them.
+- Tests (unit tests and functional tests)
+- Generate list of already imported files solely from the database rather than using file.
+- Remove instrument (i.e. `ArchiveInst`) as a core concept. Make CHIME only.
 
 
 ## Extensions
