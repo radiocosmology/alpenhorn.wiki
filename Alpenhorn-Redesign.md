@@ -8,7 +8,7 @@ To make it standalone alpenhorn needs a few cleanups:
 - Tests (unit tests and functional tests)
 - Generate list of already imported files solely from the database rather than using file.
 - Remove instrument (i.e. `ArchiveInst`) as a core concept. Make CHIME only.
-- Add in a version of Finder for use with alpenhorn generic types.''
+- Add in a version of Finder for use with alpenhorn generic types.
 
 ## Notes
 
@@ -24,8 +24,7 @@ How new transport methods will be specified is not yet determined, but we envisa
 
 How database connectivity will be provided is also not determined. Note that, this must be one of the first things setup by alpenhorn as it loads to allow access to the database for other steps of initialisation. The essential use case here is that for CHIME we want to be able to use `ch_util.connectdb` to manage the database connection as it takes care of all the tunnelling.
 
-
-## Removing ArchiveInst
+### Removing ArchiveInst
 
 In discussions with Davor it seems that the idea of an instrument doesn't work well with how CHIME-FRB is planning on archiving their data, and so we can probably surmise that it's one of the less generic concepts in alpenhorn. To that end we are proposing to remove it as a core concept for `alpenhorn`. In practice that means removing the table `ArchiveInst` and foreign key `inst` from `ArchiveAcq`. I think this makes sense in the context of allowing extensible acquisition that handle their own metadata. What we would do for CHIME is add `ArchiveInst` into the extension package, and have a foreign key from the relevant metadata tables (e.g. `CorrAcqInfo`, `HKAcqInfo`).
 
