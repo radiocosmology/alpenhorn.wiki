@@ -1,15 +1,18 @@
-# Alpenhorn Changes
+
 ## Core cleanups
 To make it standalone alpenhorn needs a few cleanups:
 - Add separate functionality for connecting to a database (use peewee db urls)
 - Move table definitions out of ch_util into alpenhorn
+- Add extendable types for acquisitions and files.
 - Add proper config file system. Needed so the user can specify database connections, logging, as well as extensions to use and how to configure them.
 - Tests (unit tests and functional tests)
 - Generate list of already imported files solely from the database rather than using file.
 - Remove instrument (i.e. `ArchiveInst`) as a core concept. Make CHIME only.
+- Add in a version of Finder for use with alpenhorn generic types.''
 
 
 ## Extensions
+
 In order to move the CHIME functionality out of alpenhorn, we need a way to add it back in. The idea is to be able to extend alpenhorn through external packages.
 
 To register an external package we need to list a fully qualified python name in a config file. That name must have a `register` method (e.g. `alpenhorn_chime.register`) that will return a dictionary containing various extension types, transport methods and ways of connecting to the database.
