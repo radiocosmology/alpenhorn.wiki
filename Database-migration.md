@@ -20,6 +20,8 @@ _Maybe:_
 * Change ArchiveFileCopyRequest to not be used to track multiple instances of the same request ([#57](https://github.com/radiocosmology/alpenhorn/issues/57))
     * adding the timestamp columns can be done without problems, assuming alp1 is going to ignore them
     * _**Needs investigation:**_ Not sure if the keying can be changed without modifying how alp1 deals with the table
+* Drop `n_requests` from ArchiveFileCopyRequest ([#63](https://github.com/radiocosmology/alpenhorn/issues/63))
+    * _**Needs investigation:**_ Does `alpenhornd` use this column to make any sort of decision?
 
 _Out:_
 
