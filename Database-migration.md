@@ -1,0 +1,26 @@
+This is a list of database changes to be made in alpenhorn1 to make it forwards compatible with alpenhorn2
+
+_In:_
+* Disperse the `inst` column of ArchiveAcq into the various `%acqinfo` tables
+    * This is required
+    * The migration is summarised here: [chime-experiment/Infrastructure#21](https://github.com/chime-experiment/Infrastructure/issues/21#issuecomment-407599744)
+    * Need to update `ch_util.data_index.Finder.filter_acqs` to join the right `%acqinfo` table (possibly needing shenanigans)
+* Missing constraint on ArchiveFileCopy ([#59](https://github.com/radiocosmology/alpenhorn/issues/59))
+    * alp1 already assumes this constraint, so this really is an alp1 bug fix
+* Add a file size field to ArchiveFileCopy ([#58](https://github.com/radiocosmology/alpenhorn/issues/58))
+    * adding the column and having alp1 ignore it is trivial.
+* Adding a registered time to the ArchiveFile table ([#56](https://github.com/radiocosmology/alpenhorn/issues/56))
+    * adding the column and having alp1 ignore it is trivial.
+* Rename mount to something else ([#43](https://github.com/radiocosmology/alpenhorn/issues/43))
+    * we can rename the column without having to rename commands/wording
+* Add database versioning
+    * The proposal is here: [chime-experiment/Infrastructure#21](https://github.com/chime-experiment/Infrastructure/issues/21#issuecomment-408268954)
+
+_Maybe:_
+* Change ArchiveFileCopyRequest to not be used to track multiple instances of the same request ([#57](https://github.com/radiocosmology/alpenhorn/issues/57))
+    * adding the timestamp columns can be done without problems, assuming alp1 is going to ignore them
+    * _**Needs investigation:**_ Not sure if the keying can be changed without modifying how alp1 deals with the table
+
+_Out:_
+
+Nothing, so far.
