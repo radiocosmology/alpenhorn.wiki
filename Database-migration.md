@@ -15,13 +15,13 @@ _In:_
     * we can rename the column without having to rename commands/wording
 * Add database versioning ([#62](https://github.com/radiocosmology/alpenhorn/issues/62))
     * The proposal was originally here: [chime-experiment/Infrastructure#21](https://github.com/chime-experiment/Infrastructure/issues/21#issuecomment-408268954)
+* Drop `n_requests` from ArchiveFileCopyRequest ([#63](https://github.com/radiocosmology/alpenhorn/issues/63))
+    * Should be fine to remove. Updated but not otherwise used by `alpenhornd`.  Not used anywhere in `ch_util`.
 
 _Maybe:_
 * Change ArchiveFileCopyRequest to not be used to track multiple instances of the same request ([#57](https://github.com/radiocosmology/alpenhorn/issues/57))
     * adding the timestamp columns can be done without problems, assuming alp1 is going to ignore them
     * _**Needs investigation:**_ Not sure if the keying can be changed without modifying how alp1 deals with the table
-* Drop `n_requests` from ArchiveFileCopyRequest ([#63](https://github.com/radiocosmology/alpenhorn/issues/63))
-    * _**Needs investigation:**_ Does `alpenhornd` use this column to make any sort of decision?
 
 _Out:_
 
