@@ -1,4 +1,4 @@
-These are some working note for the database changes to be made in alpenhorn1 to make it forwards compatible with alpenhorn2
+These are some working notes for the database changes to be made in alpenhorn1 to make it forwards compatible with alpenhorn2
 
 _In:_
 * Disperse the `inst` column of ArchiveAcq into the various `%acqinfo` tables
