@@ -22,6 +22,7 @@ _Maybe:_
 * Change ArchiveFileCopyRequest to not be used to track multiple instances of the same request ([#57](https://github.com/radiocosmology/alpenhorn/issues/57))
     * adding the timestamp columns can be done without problems, assuming alp1 is going to ignore them
     * _**Needs investigation:**_ Not sure if the keying can be changed without modifying how alp1 deals with the table
+   * alp1 currently assumes searching for `(file,group_to)` will match only one copy request.
 
 _Out:_
 
