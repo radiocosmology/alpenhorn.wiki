@@ -13,8 +13,8 @@ _In:_
     * adding the column and having alp1 ignore it is trivial.
 * Rename mount to something else ([#43](https://github.com/radiocosmology/alpenhorn/issues/43))
     * we can rename the column without having to rename commands/wording
-* Add database versioning
-    * The proposal is here: [chime-experiment/Infrastructure#21](https://github.com/chime-experiment/Infrastructure/issues/21#issuecomment-408268954)
+* Add database versioning ([#62](https://github.com/radiocosmology/alpenhorn/issues/62))
+    * The proposal was originally here: [chime-experiment/Infrastructure#21](https://github.com/chime-experiment/Infrastructure/issues/21#issuecomment-408268954)
 
 _Maybe:_
 * Change ArchiveFileCopyRequest to not be used to track multiple instances of the same request ([#57](https://github.com/radiocosmology/alpenhorn/issues/57))
